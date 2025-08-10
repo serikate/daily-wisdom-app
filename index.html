@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>今日の格言 - Daily Wisdom</title>
+    <meta name="description" content="あなたの気分に合わせた心に響く格言をお届けします">
+    
+    <!-- PWA対応 -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    
+    <!-- スタイルシート -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- フォント -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- ヘッダー -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="title-jp">今日の格言</span>
+                    <span class="title-en">Daily Wisdom</span>
+                </h1>
+                <button class="lang-toggle" id="langToggle">
+                    <span class="lang-text">EN</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- メインコンテンツ -->
+        <main class="main">
+            <!-- 気分選択画面 -->
+            <section class="mood-selection" id="moodSelection">
+                <div class="container">
+                    <h2 class="section-title">
+                        <span class="text-jp">今日の気分は？</span>
+                        <span class="text-en">How are you feeling today?</span>
+                    </h2>
+                    
+                    <div class="mood-grid">
+                        <button class="mood-card" data-mood="tired">
+                            <div class="mood-emoji">😴</div>
+                            <div class="mood-label">
+                                <span class="text-jp">疲れている</span>
+                                <span class="text-en">Tired</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="sad">
+                            <div class="mood-emoji">😢</div>
+                            <div class="mood-label">
+                                <span class="text-jp">悲しい</span>
+                                <span class="text-en">Sad</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="anxious">
+                            <div class="mood-emoji">😰</div>
+                            <div class="mood-label">
+                                <span class="text-jp">不安</span>
+                                <span class="text-en">Anxious</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="unmotivated">
+                            <div class="mood-emoji">😑</div>
+                            <div class="mood-label">
+                                <span class="text-jp">やる気がない</span>
+                                <span class="text-en">Unmotivated</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="lonely">
+                            <div class="mood-emoji">😔</div>
+                            <div class="mood-label">
+                                <span class="text-jp">寂しい</span>
+                                <span class="text-en">Lonely</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="stressed">
+                            <div class="mood-emoji">😫</div>
+                            <div class="mood-label">
+                                <span class="text-jp">ストレス</span>
+                                <span class="text-en">Stressed</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="hopeful">
+                            <div class="mood-emoji">🌅</div>
+                            <div class="mood-label">
+                                <span class="text-jp">希望を持ちたい</span>
+                                <span class="text-en">Need Hope</span>
+                            </div>
+                        </button>
+                        
+                        <button class="mood-card" data-mood="grateful">
+                            <div class="mood-emoji">🙏</div>
+                            <div class="mood-label">
+                                <span class="text-jp">感謝したい</span>
+                                <span class="text-en">Grateful</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 格言表示画面 -->
+            <section class="quote-display" id="quoteDisplay" style="display: none;">
+                <div class="container">
+                    <div class="quote-card">
+                        <div class="quote-content">
+                            <blockquote class="quote-text" id="quoteText"></blockquote>
+                            <cite class="quote-author" id="quoteAuthor"></cite>
+                        </div>
+                        
+                        <div class="quote-actions">
+                            <button class="btn btn-secondary" id="newQuoteBtn">
+                                <span class="text-jp">別の格言</span>
+                                <span class="text-en">Another Quote</span>
+                            </button>
+                            <button class="btn btn-primary" id="backToMoodBtn">
+                                <span class="text-jp">気分を変更</span>
+                                <span class="text-en">Change Mood</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- フッター -->
+        <footer class="footer">
+            <p class="footer-text">
+                <span class="text-jp">心に響く言葉で、今日を素敵な一日に</span>
+                <span class="text-en">Make today wonderful with inspiring words</span>
+            </p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="quotes-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

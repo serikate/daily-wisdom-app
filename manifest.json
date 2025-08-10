@@ -1,0 +1,24 @@
+{
+  "name": "今日の格言 - Daily Wisdom",
+  "short_name": "今日の格言",
+  "description": "あなたの気分に合わせた心に響く格言をお届けします",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#667eea",
+  "theme_color": "#6366f1",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "ja",
+  "categories": ["lifestyle", "wellness", "productivity"],
+  "icons": [],
+  "prefer_related_applications": false,
+  "share_target": {
+    "action": "/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  }
+}
